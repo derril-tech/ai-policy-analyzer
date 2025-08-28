@@ -1,0 +1,74 @@
+[
+  {
+    "query_id": "comp_transparency_eu_us",
+    "source_clause_id": "eu_ai_act_transparency",
+    "target_clause_id": "us_ai_executive_order_transparency",
+    "expected_similarity": 0.75,
+    "expected_category": "similar",
+    "expert_judgment": "Both require transparency but EU is more specific about documentation requirements",
+    "difficulty_level": "medium"
+  },
+  {
+    "query_id": "comp_data_protection_eu_gdpr",
+    "source_clause_id": "eu_ai_act_data_protection",
+    "target_clause_id": "gdpr_data_protection",
+    "expected_similarity": 0.95,
+    "expected_category": "very_similar",
+    "expert_judgment": "Nearly identical data protection principles with EU AI Act building on GDPR",
+    "difficulty_level": "easy"
+  },
+  {
+    "query_id": "comp_certification_eu_us",
+    "source_clause_id": "eu_ai_act_certification",
+    "target_clause_id": "us_ai_certification",
+    "expected_similarity": 0.45,
+    "expected_category": "somewhat_similar",
+    "expert_judgment": "Different certification approaches - EU mandatory, US voluntary",
+    "difficulty_level": "hard"
+  },
+  {
+    "query_id": "comp_risk_assessment_eu_us",
+    "source_clause_id": "eu_ai_act_risk_assessment",
+    "target_clause_id": "us_ai_risk_management",
+    "expected_similarity": 0.70,
+    "expected_category": "similar",
+    "expert_judgment": "Both require risk assessment but different methodologies",
+    "difficulty_level": "medium"
+  },
+  {
+    "query_id": "comp_accountability_eu_uk",
+    "source_clause_id": "eu_ai_act_accountability",
+    "target_clause_id": "uk_ai_safety_act_accountability",
+    "expected_similarity": 0.85,
+    "expected_category": "very_similar",
+    "expert_judgment": "Similar accountability frameworks with minor differences",
+    "difficulty_level": "easy"
+  },
+  {
+    "query_id": "comp_fairness_eu_us",
+    "source_clause_id": "eu_ai_act_fairness",
+    "target_clause_id": "us_ai_fairness",
+    "expected_similarity": 0.60,
+    "expected_category": "somewhat_similar",
+    "expert_judgment": "Fairness addressed differently - EU more prescriptive",
+    "difficulty_level": "hard"
+  },
+  {
+    "query_id": "comp_international_cooperation_oecd",
+    "source_clause_id": "eu_ai_act_international",
+    "target_clause_id": "oecd_ai_principles_international",
+    "expected_similarity": 0.80,
+    "expected_category": "very_similar",
+    "expert_judgment": "Both emphasize international cooperation principles",
+    "difficulty_level": "medium"
+  },
+  {
+    "query_id": "comp_enforcement_eu_us",
+    "source_clause_id": "eu_ai_act_enforcement",
+    "target_clause_id": "us_ai_enforcement",
+    "expected_similarity": 0.50,
+    "expected_category": "somewhat_similar",
+    "expert_judgment": "Different enforcement mechanisms and penalties",
+    "difficulty_level": "hard"
+  }
+]

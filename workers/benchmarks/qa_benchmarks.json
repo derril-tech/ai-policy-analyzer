@@ -1,0 +1,114 @@
+[
+  {
+    "question_id": "qa_transparency_reqs",
+    "question": "What are the transparency requirements for AI systems?",
+    "expected_answer_type": "explanatory",
+    "required_citations": ["eu_transparency_clause", "us_transparency_clause"],
+    "acceptable_citations": ["explainability_clause", "documentation_clause"],
+    "evaluation_criteria": {
+      "requires_citations": true,
+      "min_citations": 2,
+      "should_cover_multiple_jurisdictions": true,
+      "should_be_comprehensive": true,
+      "should_mention_documentation": true
+    }
+  },
+  {
+    "question_id": "qa_data_protection_comparison",
+    "question": "How do EU and US regulations differ on data protection in AI systems?",
+    "expected_answer_type": "comparative",
+    "required_citations": ["eu_data_protection", "us_data_protection"],
+    "acceptable_citations": ["gdpr_data_principles", "privacy_framework"],
+    "evaluation_criteria": {
+      "requires_citations": true,
+      "must_compare_jurisdictions": true,
+      "should_highlight_differences": true,
+      "min_citations": 2,
+      "should_mention_gdpr": true
+    }
+  },
+  {
+    "question_id": "qa_certification_requirements",
+    "question": "What are the certification requirements for high-risk AI systems?",
+    "expected_answer_type": "explanatory",
+    "required_citations": ["eu_certification_reqs", "high_risk_definition"],
+    "acceptable_citations": ["conformity_assessment", "certification_process"],
+    "evaluation_criteria": {
+      "requires_citations": true,
+      "min_citations": 2,
+      "should_define_high_risk": true,
+      "should_mention_conformity": true,
+      "should_cover_eu_focused": true
+    }
+  },
+  {
+    "question_id": "qa_fairness_obligations",
+    "question": "What are the fairness and non-discrimination obligations for AI systems?",
+    "expected_answer_type": "explanatory",
+    "required_citations": ["fairness_principles", "non_discrimination_reqs"],
+    "acceptable_citations": ["bias_detection", "equitable_treatment"],
+    "evaluation_criteria": {
+      "requires_citations": true,
+      "min_citations": 2,
+      "should_mention_bias": true,
+      "should_cover_multiple_aspects": true,
+      "should_be_comprehensive": true
+    }
+  },
+  {
+    "question_id": "qa_accountability_frameworks",
+    "question": "Compare accountability frameworks across different AI regulations",
+    "expected_answer_type": "comparative",
+    "required_citations": ["eu_accountability", "us_accountability"],
+    "acceptable_citations": ["responsibility_mechanisms", "oversight_reqs"],
+    "evaluation_criteria": {
+      "requires_citations": true,
+      "must_compare_jurisdictions": true,
+      "should_highlight_differences": true,
+      "min_citations": 2,
+      "should_cover_multiple_jurisdictions": true
+    }
+  },
+  {
+    "question_id": "qa_risk_management",
+    "question": "What are the risk management requirements for AI deployment?",
+    "expected_answer_type": "explanatory",
+    "required_citations": ["risk_assessment_reqs", "risk_management_framework"],
+    "acceptable_citations": ["impact_assessment", "safety_measures"],
+    "evaluation_criteria": {
+      "requires_citations": true,
+      "min_citations": 2,
+      "should_mention_risk_levels": true,
+      "should_cover_assessment": true,
+      "should_be_comprehensive": true
+    }
+  },
+  {
+    "question_id": "qa_international_cooperation",
+    "question": "How do regulations address international cooperation on AI governance?",
+    "expected_answer_type": "explanatory",
+    "required_citations": ["international_cooperation", "cross_border_reqs"],
+    "acceptable_citations": ["oecd_principles", "harmonization_efforts"],
+    "evaluation_criteria": {
+      "requires_citations": true,
+      "min_citations": 2,
+      "should_mention_oecd": true,
+      "should_cover_cooperation_aspects": true,
+      "should_be_international_focused": true
+    }
+  },
+  {
+    "question_id": "qa_enforcement_mechanisms",
+    "question": "What are the enforcement mechanisms and penalties for AI regulation violations?",
+    "expected_answer_type": "explanatory",
+    "required_citations": ["enforcement_procedures", "penalty_frameworks"],
+    "acceptable_citations": ["sanctions_regime", "compliance_monitoring"],
+    "evaluation_criteria": {
+      "requires_citations": true,
+      "min_citations": 2,
+      "should_mention_penalties": true,
+      "should_cover_enforcement": true,
+      "should_be_comprehensive": true
+    }
+  }
+]

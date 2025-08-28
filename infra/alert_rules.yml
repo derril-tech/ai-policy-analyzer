@@ -1,0 +1,146 @@
+groups:
+  - name: ai_policy_analyzer_alerts
+    rules:
+      # API Health
+      - alert: APIDown
+        expr: up{job="ai-policy-analyzer-api"} == 0
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "API is down"
+          description: "AI Policy Analyzer API has been down for more than 5 minutes."
+
+      - alert: APIHighErrorRate
+        expr: rate(http_requests_total{status=~"5..", job="ai-policy-analyzer-api"}[5m]) / rate(http_requests_total{job="ai-policy-analyzer-api"}[5m]) > 0.05
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High API error rate"
+          description: "API error rate is above 5% for the last 5 minutes."
+
+      # Worker Health
+      - alert: WorkerDown
+        expr: up{job="ai-policy-analyzer-workers"} == 0
+        for: 10m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Worker is down"
+          description: "{{ $labels.instance }} worker has been down for more than 10 minutes."
+
+      # Database
+      - alert: DatabaseDown
+        expr: up{job="postgres"} == 0
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Database is down"
+          description: "PostgreSQL database is not responding."
+
+      - alert: HighDatabaseConnections
+        expr: pg_stat_activity_count > 80
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High database connections"
+          description: "Database has more than 80 active connections."
+
+      # Redis
+      - alert: RedisDown
+        expr: up{job="redis"} == 0
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Redis is down"
+          description: "Redis cache is not responding."
+
+      - alert: HighRedisMemoryUsage
+        expr: redis_memory_used_bytes / redis_memory_max_bytes * 100 > 90
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High Redis memory usage"
+          description: "Redis memory usage is above 90%."
+
+      # NATS
+      - alert: NATSJetStreamDown
+        expr: nats_jetstream_info{meta_leader=""} == 0
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "NATS JetStream is down"
+          description: "NATS JetStream is not responding."
+
+      # Performance
+      - alert: SlowAPIResponse
+        expr: histogram_quantile(0.95, rate(http_request_duration_seconds_bucket{job="ai-policy-analyzer-api"}[5m])) > 5
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Slow API responses"
+          description: "95th percentile API response time is above 5 seconds."
+
+      - alert: HighWorkerQueue
+        expr: nats_jetstream_consumer_num_pending > 1000
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High worker queue"
+          description: "Worker queue has more than 1000 pending messages."
+
+      # Business Metrics
+      - alert: LowRetrievalPrecision
+        expr: ai_policy_evaluation_mean_precision < 0.7
+        for: 1h
+        labels:
+          severity: info
+        annotations:
+          summary: "Low retrieval precision"
+          description: "Retrieval precision has dropped below 70%."
+
+      - alert: FailedReportGeneration
+        expr: increase(ai_policy_report_errors_total[1h]) > 5
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Report generation failures"
+          description: "More than 5 report generation failures in the last hour."
+
+  - name: system_alerts
+    rules:
+      - alert: HighCPUUsage
+        expr: rate(cpu_usage_percent[5m]) > 80
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High CPU usage"
+          description: "CPU usage is above 80% for more than 10 minutes."
+
+      - alert: HighMemoryUsage
+        expr: (1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes) * 100 > 90
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High memory usage"
+          description: "Memory usage is above 90%."
+
+      - alert: LowDiskSpace
+        expr: (node_filesystem_avail_bytes / node_filesystem_size_bytes) * 100 < 10
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Low disk space"
+          description: "Disk space is below 10%."

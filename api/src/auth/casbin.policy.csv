@@ -1,0 +1,68 @@
+# AI Policy Analyzer RBAC Policies
+# Format: subject, object, action, resource_role
+
+# Global Admin Permissions
+p, admin, /v1/*, *, *
+p, admin, workspace, *, owner
+p, admin, user, *, *
+
+# Organization Admin Permissions
+p, org_admin, /v1/regulations, GET, member
+p, org_admin, /v1/regulations, POST, admin
+p, org_admin, /v1/clauses, GET, member
+p, org_admin, /v1/qa, POST, member
+p, org_admin, /v1/exports, POST, admin
+p, org_admin, workspace, read, admin
+p, org_admin, workspace, write, admin
+
+# Workspace Admin Permissions
+p, workspace_admin, /v1/regulations, GET, member
+p, workspace_admin, /v1/regulations, POST, admin
+p, workspace_admin, /v1/clauses, GET, member
+p, workspace_admin, /v1/comparisons, GET, member
+p, workspace_admin, /v1/qa, POST, member
+p, workspace_admin, /v1/exports, POST, admin
+p, workspace_admin, workspace, read, admin
+p, workspace_admin, workspace, write, admin
+
+# Workspace Member Permissions
+p, member, /v1/regulations, GET, member
+p, member, /v1/clauses, GET, member
+p, member, /v1/comparisons, GET, member
+p, member, /v1/qa, POST, member
+p, member, /v1/qa, GET, member
+p, member, workspace, read, member
+
+# Guest/Viewer Permissions
+p, viewer, /v1/regulations, GET, viewer
+p, viewer, /v1/clauses, GET, viewer
+p, viewer, workspace, read, viewer
+
+# API Health Check (public access)
+p, *, /v1/health, GET, *
+
+# Role Hierarchy
+g, admin, org_admin
+g, admin, workspace_admin
+g, admin, member
+g, admin, viewer
+
+g, org_admin, workspace_admin
+g, org_admin, member
+g, org_admin, viewer
+
+g, workspace_admin, member
+g, workspace_admin, viewer
+
+g, member, viewer
+
+# Resource-specific permissions
+# Users can access their own data
+p, user, user, read, owner
+p, user, user, write, owner
+
+# Workspace owners have full access to their workspaces
+p, workspace_owner, workspace, *, owner
+
+# Organization owners have full access to their organizations
+p, org_owner, organization, *, owner

@@ -1,0 +1,234 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ai-policy-analyzer-api
+  namespace: default
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: ai-policy-analyzer-api
+  template:
+    metadata:
+      labels:
+        app: ai-policy-analyzer-api
+    spec:
+      containers:
+      - name: api
+        image: ai-policy-analyzer-api:latest
+        ports:
+        - containerPort: 3000
+        env:
+        - name: DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: db-secret
+              key: database_url
+        - name: REDIS_URL
+          valueFrom:
+            secretKeyRef:
+              name: redis-secret
+              key: redis_url
+        - name: NATS_URL
+          value: "nats://nats-service:4222"
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 3000
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 3000
+          initialDelaySeconds: 5
+          periodSeconds: 5
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ai-policy-analyzer-frontend
+  namespace: default
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ai-policy-analyzer-frontend
+  template:
+    metadata:
+      labels:
+        app: ai-policy-analyzer-frontend
+    spec:
+      containers:
+      - name: frontend
+        image: ai-policy-analyzer-frontend:latest
+        ports:
+        - containerPort: 3000
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "200m"
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ai-policy-analyzer-workers
+  namespace: default
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ai-policy-analyzer-workers
+  template:
+    metadata:
+      labels:
+        app: ai-policy-analyzer-workers
+    spec:
+      containers:
+      - name: policy-ingest
+        image: ai-policy-analyzer-workers:latest
+        command: ["python", "workers/policy_ingest.py"]
+        env:
+        - name: DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: db-secret
+              key: database_url
+        - name: NATS_URL
+          value: "nats://nats-service:4222"
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "500m"
+          limits:
+            memory: "1Gi"
+            cpu: "1000m"
+
+      - name: normalize-worker
+        image: ai-policy-analyzer-workers:latest
+        command: ["python", "workers/normalize_worker.py"]
+        env:
+        - name: DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: db-secret
+              key: database_url
+        - name: NATS_URL
+          value: "nats://nats-service:4222"
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "500m"
+          limits:
+            memory: "1Gi"
+            cpu: "1000m"
+
+      - name: embed-worker
+        image: ai-policy-analyzer-workers:latest
+        command: ["python", "workers/embed_worker.py"]
+        env:
+        - name: DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: db-secret
+              key: database_url
+        - name: NATS_URL
+          value: "nats://nats-service:4222"
+        - name: OPENAI_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: openai-secret
+              key: api_key
+        resources:
+          requests:
+            memory: "1Gi"
+            cpu: "1000m"
+          limits:
+            memory: "2Gi"
+            cpu: "2000m"
+
+      - name: rag-worker
+        image: ai-policy-analyzer-workers:latest
+        command: ["python", "workers/rag_worker.py"]
+        env:
+        - name: DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: db-secret
+              key: database_url
+        - name: REDIS_URL
+          valueFrom:
+            secretKeyRef:
+              name: redis-secret
+              key: redis_url
+        - name: NATS_URL
+          value: "nats://nats-service:4222"
+        - name: OPENAI_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: openai-secret
+              key: api_key
+        resources:
+          requests:
+            memory: "1Gi"
+            cpu: "1000m"
+          limits:
+            memory: "2Gi"
+            cpu: "2000m"
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ai-policy-analyzer-api
+  namespace: default
+spec:
+  selector:
+    app: ai-policy-analyzer-api
+  ports:
+  - port: 80
+    targetPort: 3000
+    protocol: TCP
+  type: LoadBalancer
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ai-policy-analyzer-frontend
+  namespace: default
+spec:
+  selector:
+    app: ai-policy-analyzer-frontend
+  ports:
+  - port: 80
+    targetPort: 3000
+    protocol: TCP
+  type: LoadBalancer
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nats-service
+  namespace: default
+spec:
+  selector:
+    app: nats
+  ports:
+  - port: 4222
+    targetPort: 4222
+    protocol: TCP
+  type: ClusterIP
