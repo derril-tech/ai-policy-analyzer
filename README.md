@@ -752,8 +752,8 @@ This project includes components with the following licenses:
 
 <div align="center">
 
-**Built with ❤️ for the future of AI governance**
+**Built with ❤️ by **Derril FIlemon** for the future of AI governance**
 
-[⭐ Star us on GitHub](https://github.com/your-org/ai-policy-analyzer) • [🐛 Report a bug](https://github.com/your-org/ai-policy-analyzer/issues) • [💡 Request a feature](https://github.com/your-org/ai-policy-analyzer/issues)
+
 
 </div>
